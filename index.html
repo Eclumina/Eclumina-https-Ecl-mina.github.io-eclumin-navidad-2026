@@ -410,7 +410,6 @@ h1, h2, h3 {
     radial-gradient(circle at 20% 30%, #ffffff 0 1px, transparent 2px),
     radial-gradient(ellipse at 50% 0%, #7375a8, transparent 45%),
     linear-gradient(to bottom, #171d43, #273456 55%, #11172d);
-  box-shadow: 0 0 40px #7e6bbd22;
 }
 
 /* PALACIO */
@@ -473,13 +472,13 @@ h1, h2, h3 {
 .story-character {
   position: relative;
   z-index: 3;
-  width: 100%;
+  width: 42%;
   height: clamp(280px, 46vh, 440px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
   pointer-events: none;
-  margin-bottom: 8px;
+  margin: 0 5% 8px auto;
 }
 
 .story-character::before {
@@ -488,7 +487,7 @@ h1, h2, h3 {
   bottom: 0;
   width: 300px;
   height: 300px;
-  max-width: 80%;
+  max-width: 100%;
   border-radius: 50%;
   background: radial-gradient(circle, #a58bff40, transparent 70%);
   filter: blur(18px);
@@ -501,7 +500,7 @@ h1, h2, h3 {
   display: block;
   height: 100%;
   width: auto;
-  max-width: 90%;
+  max-width: 100%;
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 0 22px #b4a1ff66);
@@ -677,8 +676,10 @@ h1, h2, h3 {
   }
 
   .story-character {
+    width: 55%;
     height: 34vh;
     min-height: 230px;
+    margin: 0 3% 8px auto;
   }
 }
 
@@ -874,7 +875,7 @@ h1, h2, h3 {
 
       <img
         class="castle-image"
-        src="./assets/palacio-imperial.png"
+        src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/palacio-imperial.png"
         alt="Palacio Imperial de Eclúmin"
         onerror="showImageError(this, 'castleFallback', 'palacio-imperial.png')"
       >
@@ -893,7 +894,7 @@ h1, h2, h3 {
         <img
           class="story-character-image"
           id="storyCharacterImage"
-          src="./assets/eclumina-historia.png"
+          src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
           alt="Eclúmina conversando con el visitante"
           onerror="showImageError(this, 'storyImageError', 'eclumina-historia.png')"
         >
@@ -1052,7 +1053,7 @@ function showImageError(image, errorId, fileName) {
 
   error.textContent =
     'No se pudo cargar "' + fileName +
-    '". Comprueba que esté dentro de la carpeta assets y que el nombre y la extensión sean correctos.';
+    '". Comprueba que el archivo exista en el repositorio y que su nombre y extensión sean correctos.';
 }
 
 /* CAMBIO DE PANTALLAS */
