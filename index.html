@@ -455,18 +455,6 @@ h1, h2, h3 {
   );
 }
 
-.moon {
-  position: absolute;
-  right: 12%;
-  top: 9%;
-  width: 75px;
-  height: 75px;
-  background: #e9e4d5;
-  border-radius: 50%;
-  box-shadow: 0 0 40px #eee8ce88;
-  z-index: 2;
-}
-
 .trees {
   position: absolute;
   bottom: 30%;
@@ -692,11 +680,6 @@ h1, h2, h3 {
     height: 34vh;
     min-height: 230px;
   }
-
-  .moon {
-    width: 55px;
-    height: 55px;
-  }
 }
 
 @media (max-width: 420px) {
@@ -889,11 +872,9 @@ h1, h2, h3 {
 
     <div class="scene">
 
-      <div class="moon"></div>
-
       <img
         class="castle-image"
-        src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/palacio-imperial.png"
+        src="./assets/palacio-imperial.png"
         alt="Palacio Imperial de Eclúmin"
         onerror="showImageError(this, 'castleFallback', 'palacio-imperial.png')"
       >
@@ -912,7 +893,7 @@ h1, h2, h3 {
         <img
           class="story-character-image"
           id="storyCharacterImage"
-          src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
+          src="./assets/eclumina-historia.png"
           alt="Eclúmina conversando con el visitante"
           onerror="showImageError(this, 'storyImageError', 'eclumina-historia.png')"
         >
@@ -1071,7 +1052,7 @@ function showImageError(image, errorId, fileName) {
 
   error.textContent =
     'No se pudo cargar "' + fileName +
-    '". Comprueba que el archivo exista en la raíz del repositorio y que el nombre y la extensión sean correctos.';
+    '". Comprueba que esté dentro de la carpeta assets y que el nombre y la extensión sean correctos.';
 }
 
 /* CAMBIO DE PANTALLAS */
