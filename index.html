@@ -553,7 +553,8 @@ h1, h2, h3 {
   animation: characterBreathing 4s ease-in-out infinite;
 }
 
-.story-character.expression-happy .story-character-image {
+.story-character.expression-happy .story-character-image,
+.story-character.expression-enthusiasm .story-character-image {
   animation: happyMovement 1.5s ease-in-out infinite;
 }
 
@@ -561,16 +562,22 @@ h1, h2, h3 {
   animation: surprisedMovement .65s ease-in-out 2;
 }
 
-.story-character.expression-serious .story-character-image {
+.story-character.expression-serious .story-character-image,
+.story-character.expression-serene .story-character-image {
   animation: seriousMovement 3s ease-in-out infinite;
 }
 
-.story-character.expression-sad .story-character-image {
+.story-character.expression-sad .story-character-image,
+.story-character.expression-delicate .story-character-image {
   animation: sadMovement 3s ease-in-out infinite;
 }
 
 .story-character.expression-warm .story-character-image {
   animation: warmMovement 3s ease-in-out infinite;
+}
+
+.story-character.expression-curious .story-character-image {
+  animation: curiousMovement 3s ease-in-out infinite;
 }
 
 @keyframes characterBreathing {
@@ -601,6 +608,11 @@ h1, h2, h3 {
 @keyframes warmMovement {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.015); }
+}
+
+@keyframes curiousMovement {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.008) rotate(-.6deg); }
 }
 
 /* DIÁLOGO DEBAJO DEL ESCENARIO */
@@ -968,7 +980,6 @@ h1, h2, h3 {
             id="storyCharacterImage"
             src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
             alt="Eclúmina conversando con el visitante"
-            onerror="showStoryImageError(this)"
           >
 
           <div
@@ -1135,21 +1146,6 @@ function showImageError(image, errorId, fileName) {
     '". Comprueba que el archivo exista en el repositorio y que su nombre y extensión sean correctos.';
 }
 
-/* ERROR DE IMAGEN DE ECLÚMINA */
-
-function showStoryImageError(image) {
-  image.style.display = 'none';
-
-  const error = document.getElementById('storyImageError');
-
-  if (!error) return;
-
-  error.hidden = false;
-
-  error.textContent =
-    'No se pudo cargar la imagen de Eclúmina. Comprueba que eclumina-historia.png y eclumina-sorpresa.png estén en el repositorio.';
-}
-
 /* CAMBIO DE PANTALLAS */
 
 function showScreen(id) {
@@ -1216,37 +1212,71 @@ function personalizeText(text) {
 /* IMÁGENES DE ECLÚMINA */
 
 const STORY_CHARACTER_IMAGES = {
-  default: 'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png',
+  neutral:
+    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png',
 
-  surprised: 'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-sorpresa.png'
+  surprised:
+    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-sorpresa.png',
+
+  enthusiasm:
+    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-entusiasmo.png',
+
+  curious:
+    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-Curiosa.png',
+
+  warm:
+    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-calidez.png',
+
+  delicate:
+    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-mira%20m%C3%A1s%20delicada.png',
+
+  serene:
+    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-expresi%C3%B3n%20serena.png'
 };
 
-/* EXPRESIONES */
+/* NOMBRES DE ARCHIVOS PARA MENSAJES DE ERROR */
+
+const STORY_CHARACTER_FILES = {
+  neutral: 'eclumina-historia.png',
+  surprised: 'eclumina-sorpresa.png',
+  enthusiasm: 'eclumina-entusiasmo.png',
+  curious: 'eclumina-Curiosa.png',
+  warm: 'eclumina-calidez.png',
+  delicate: 'eclumina-mira más delicada.png',
+  serene: 'eclumina-expresión serena.png'
+};
+
+/* CONFIGURACIÓN DE EXPRESIONES */
 
 const expressions = {
+
   neutral: {
     className: 'expression-neutral',
-    caption: 'Eclúmina te observa con curiosidad.'
+    caption: 'Eclúmina te observa con tranquilidad.'
   },
 
-  happy: {
-    className: 'expression-happy',
+  enthusiasm: {
+    className: 'expression-enthusiasm',
     caption: 'Eclúmina sonríe con entusiasmo.'
   },
 
   surprised: {
     className: 'expression-surprised',
-    caption: 'Eclúmina abre los ojos con sorpresa al descubrir tu llegada.',
-    image: STORY_CHARACTER_IMAGES.surprised
+    caption: 'Eclúmina abre los ojos con sorpresa al descubrir tu llegada.'
   },
 
-  serious: {
-    className: 'expression-serious',
+  curious: {
+    className: 'expression-curious',
+    caption: 'Eclúmina te observa con una mirada curiosa.'
+  },
+
+  serene: {
+    className: 'expression-serene',
     caption: 'Eclúmina adopta una expresión serena.'
   },
 
-  sad: {
-    className: 'expression-sad',
+  delicate: {
+    className: 'expression-delicate',
     caption: 'Su mirada se vuelve más delicada.'
   },
 
@@ -1254,48 +1284,83 @@ const expressions = {
     className: 'expression-warm',
     caption: 'Eclúmina te mira con calidez.'
   }
+
 };
 
-/* CAMBIAR EXPRESIÓN */
+/* CAMBIAR EXPRESIÓN E IMAGEN */
 
 function setExpression(expressionName) {
+
   const character = document.getElementById('storyCharacter');
   const characterImage = document.getElementById('storyCharacterImage');
+  const error = document.getElementById('storyImageError');
 
-  const expression =
+  const selectedExpression =
     expressions[expressionName] || expressions.neutral;
 
-  character.classList.remove(
-    'expression-neutral',
-    'expression-happy',
-    'expression-surprised',
-    'expression-serious',
-    'expression-sad',
-    'expression-warm'
-  );
+  const selectedImage =
+    STORY_CHARACTER_IMAGES[expressionName] ||
+    STORY_CHARACTER_IMAGES.neutral;
 
-  character.classList.add(expression.className);
+  const selectedFile =
+    STORY_CHARACTER_FILES[expressionName] ||
+    STORY_CHARACTER_FILES.neutral;
 
-  // Cambiar la ilustración de acuerdo con la expresión.
-  const newImage =
-    expression.image || STORY_CHARACTER_IMAGES.default;
+  /* Actualizar clases de animación */
 
-  if (characterImage.getAttribute('src') !== newImage) {
-    characterImage.style.display = 'block';
+  character.className =
+    'story-character ' + selectedExpression.className;
 
-    const error = document.getElementById('storyImageError');
-    error.hidden = true;
+  /* Actualizar descripción de la imagen */
 
-    characterImage.src = newImage;
-  }
+  const altDescriptions = {
+    neutral: 'Eclúmina con una expresión tranquila.',
+    surprised: 'Eclúmina sorprendida por la llegada de un visitante.',
+    enthusiasm: 'Eclúmina mostrando entusiasmo.',
+    curious: 'Eclúmina con una mirada curiosa.',
+    warm: 'Eclúmina mostrando una expresión cálida.',
+    delicate: 'Eclúmina con una mirada delicada.',
+    serene: 'Eclúmina con una expresión serena.'
+  };
 
   characterImage.alt =
-    expressionName === 'surprised'
-      ? 'Eclúmina sorprendida por la llegada de un visitante.'
-      : 'Eclúmina conversando con el visitante.';
+    altDescriptions[expressionName] ||
+    altDescriptions.neutral;
+
+  /* Ocultar errores anteriores */
+
+  error.hidden = true;
+  error.textContent = '';
+  characterImage.style.display = 'block';
+
+  /* Cargar la imagen correspondiente */
+
+  if (characterImage.dataset.expression !== expressionName) {
+
+    characterImage.dataset.expression = expressionName;
+
+    characterImage.onerror = function() {
+      this.style.display = 'none';
+
+      error.hidden = false;
+
+      error.textContent =
+        'No se pudo cargar "' + selectedFile +
+        '". Comprueba que el nombre del archivo coincida exactamente con el del repositorio.';
+    };
+
+    characterImage.onload = function() {
+      this.style.display = 'block';
+      error.hidden = true;
+    };
+
+    characterImage.src = selectedImage;
+  }
+
+  /* Actualizar descripción de expresión */
 
   document.getElementById('expressionCaption').textContent =
-    expression.caption;
+    selectedExpression.caption;
 }
 
 /* INICIAR HISTORIA */
@@ -1322,7 +1387,7 @@ const scenes = {
 
   beautiful: {
     label: 'El reino de Eclúmin',
-    expression: 'happy',
+    expression: 'enthusiasm',
     speaker: 'Eclúmina',
     text: 'Me alegra que te guste, {nombre}. Este lugar guarda innumerables historias, y cada rincón tiene algo que contar.',
     choices: [
@@ -1333,7 +1398,7 @@ const scenes = {
 
   where: {
     label: 'El reino de Eclúmin',
-    expression: 'neutral',
+    expression: 'curious',
     speaker: 'Eclúmina',
     text: 'Te encuentras en Eclúmin, un universo donde distintos mundos, seres e historias coexisten. Un lugar que nunca deja de transformarse.\n\nY por lo que veo, tú eres {especie}, ¿verdad?',
     choices: [
@@ -1355,7 +1420,7 @@ const scenes = {
 
   sovereign: {
     label: 'La soberana de Eclúmin',
-    expression: 'serious',
+    expression: 'serene',
     speaker: 'Eclúmina',
     text: 'Soy Eclúmina, Emperatriz y Soberana Suprema de este universo. Eclúmin es mi esencia, y su existencia está ligada a la mía.',
     choices: [
@@ -1366,7 +1431,7 @@ const scenes = {
 
   worlds: {
     label: 'Un universo de posibilidades',
-    expression: 'happy',
+    expression: 'enthusiasm',
     speaker: 'Eclúmina',
     text: 'Entonces espero que tengas curiosidad, {nombre}. Aquí siempre habrá algo nuevo por descubrir. Después de todo, una historia nunca termina cuando aparece una nueva puerta.',
     choices: [
@@ -1387,7 +1452,7 @@ const scenes = {
 
   celebrate: {
     label: 'Preparativos navideños',
-    expression: 'happy',
+    expression: 'enthusiasm',
     speaker: 'Eclúmina',
     text: '¡Ja, ja! Veo que tienes entusiasmo, {nombre}. Entonces no perdamos más tiempo. Hay mucho que mostrarte.',
     choices: [
@@ -1407,7 +1472,7 @@ const scenes = {
 
   meaning: {
     label: 'Antes de la celebración',
-    expression: 'serious',
+    expression: 'serene',
     speaker: 'Eclúmina',
     text: '¿Sabes? Hay algo que siempre me ha parecido especial de estas fechas.\n\nNo son solamente los regalos, las decoraciones o las celebraciones. Son los momentos que compartimos, las personas que encontramos y los recuerdos que construimos.',
     choices: [
@@ -1427,7 +1492,7 @@ const scenes = {
 
   farewell: {
     label: 'Un deseo para ti',
-    expression: 'sad',
+    expression: 'delicate',
     speaker: 'Eclúmina',
     text: 'Me alegra que hayas compartido esta noche conmigo, {nombre}.\n\nAntes de despedirnos, quisiera regalarte unas palabras. No son un hechizo ni una promesa... simplemente un deseo sincero para ti.',
     choices: [
