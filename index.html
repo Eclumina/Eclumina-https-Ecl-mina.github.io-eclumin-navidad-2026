@@ -1,505 +1,7 @@
+**Parte 2 de 3: animaciones, escenario, diálogos y diseño adaptable.**
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eclúmin | Una Navidad entre dos mundos</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --blue: #91caff;
-  --purple: #a58bff;
-  --gold: #e9cf91;
-  --dark: #090b19;
-  --panel: rgba(19, 20, 43, .97);
-  --light: #eeeaff;
-  --muted: #c6c0df;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  color: var(--light);
-  font-family: 'Poppins', sans-serif;
-  background:
-    radial-gradient(ellipse at 20% 0%, #29234d 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 25%, #172d50 0%, transparent 42%),
-    linear-gradient(145deg, #090b19, #17152e 55%, #080b1b);
-  overflow-x: hidden;
-}
-
-button, input, select {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* FONDO */
-
-#stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 80% 30%, #fff 99%, transparent),
-    radial-gradient(2px 2px at 40% 70%, #c8c4ff 99%, transparent),
-    radial-gradient(1px 1px at 65% 85%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 90% 75%, #fff 99%, transparent);
-  background-size: 230px 230px;
-  opacity: .55;
-}
-
-#snow {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 30;
-}
-
-.snowflake {
-  position: absolute;
-  top: -20px;
-  color: white;
-  opacity: .65;
-  animation: snowfall linear infinite;
-}
-
-@keyframes snowfall {
-  to {
-    transform: translateY(110vh) translateX(35px);
-  }
-}
-
-/* PANTALLAS */
-
-.screen {
-  display: none;
-  min-height: 100vh;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  padding: 35px 20px;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  animation: appear .7s ease;
-}
-
-.screen.active {
-  display: flex;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.content {
-  width: min(100%, 1000px);
-  margin: auto;
-  position: relative;
-  z-index: 2;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-family: 'Cinzel', serif;
-  letter-spacing: 4px;
-  font-size: 12px;
-  margin-bottom: 20px;
-}
-
-h1, h2, h3 {
-  font-family: 'Cinzel', serif;
-  font-weight: 500;
-}
-
-.main-title {
-  font-size: clamp(40px, 8vw, 78px);
-  letter-spacing: 7px;
-  color: #eeeaff;
-  text-shadow: 0 0 35px #a58bff66;
-}
-
-.subtitle {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: clamp(18px, 3vw, 25px);
-  color: #c6b8e8;
-  margin: 16px 0 20px;
-}
-
-.description {
-  max-width: 620px;
-  margin: 0 auto 30px;
-  line-height: 1.9;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.ornament {
-  color: var(--gold);
-  letter-spacing: 10px;
-  margin: 22px 0;
-}
-
-/* BOTONES */
-
-.btn {
-  border: 1px solid rgba(233,207,145,.6);
-  color: #f5f0ff;
-  background: linear-gradient(135deg, #40336b, #20294c);
-  padding: 13px 25px;
-  margin: 7px;
-  border-radius: 12px;
-  letter-spacing: .8px;
-  transition: .3s;
-  box-shadow: 0 0 20px #8d7cbd18;
-}
-
-.btn:hover {
-  background: linear-gradient(135deg, #65518f, #344b76);
-  box-shadow: 0 0 25px #a998e755;
-  transform: translateY(-3px);
-}
-
-.btn.secondary {
-  border-color: #827ba9;
-  background: rgba(15,18,42,.75);
-}
-
-/* PANELES */
-
-.panel {
-  background: var(--panel);
-  border: 1px solid #a58bff55;
-  border-radius: 22px;
-  padding: 28px;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 15px 55px #0005;
-}
-
-.panel-title {
-  font-family: 'Cinzel', serif;
-  color: var(--gold);
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-.small-text {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* BIENVENIDA */
-
-.menu-scene {
-  background:
-    radial-gradient(ellipse at center, #39345f 0%, #171a35 50%, #090b19 100%);
-}
-
-.menu-emblem {
-  font-size: 75px;
-  color: var(--gold);
-  text-shadow: 0 0 30px #c9a9ff;
-  margin-bottom: 10px;
-}
-
-/* REGISTRO */
-
-.creator-screen {
-  background:
-    radial-gradient(ellipse at center, #25284d 0%, #11152c 65%, #090b19);
-}
-
-.creator-panel {
-  width: min(100%, 570px);
-  margin: 25px auto 0;
-  text-align: left;
-}
-
-.creator-form {
-  display: grid;
-  gap: 20px;
-  margin-top: 25px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.field label {
-  color: var(--gold);
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-.field input,
-.field select {
-  width: 100%;
-  padding: 14px;
-  color: #f0eaff;
-  background: #10152d;
-  border: 1px solid #a58bff66;
-  border-radius: 10px;
-  outline: none;
-  font-size: 14px;
-}
-
-.field input:focus,
-.field select:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 12px #91caff33;
-}
-
-.field select option {
-  background: #171a35;
-}
-
-.creator-note {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-/* PRESENTACIÓN DE ECLÚMINA */
-
-.presentation {
-  background:
-    radial-gradient(ellipse at center, #342b5b 0%, #11142c 55%, #080916 100%);
-}
-
-.character-frame {
-  width: min(100%, 390px);
-  height: min(55vh, 480px);
-  min-height: 280px;
-  margin: 0 auto 20px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.character-frame::before {
-  content: "";
-  position: absolute;
-  width: 85%;
-  height: 85%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #a58bff42, transparent 70%);
-  filter: blur(20px);
-  animation: auraPulse 4s ease-in-out infinite;
-}
-
-.character-image {
-  position: relative;
-  z-index: 1;
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 0 25px #b4a1ff44);
-  animation: characterEnter 1.5s ease, floating 5s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-.character-name {
-  font-family: 'Cinzel', serif;
-  color: #eeeaff;
-  font-size: 27px;
-  letter-spacing: 5px;
-}
-
-.character-title {
-  color: var(--gold);
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  margin-top: 12px;
-}
-
-.character-quote {
-  color: var(--muted);
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  margin: 15px 0 25px;
-}
-
-.image-error {
-  position: absolute;
-  z-index: 5;
-  max-width: 90%;
-  padding: 12px;
-  color: #ffe0e0;
-  background: rgba(70, 15, 30, .9);
-  border: 1px solid #ff9baf;
-  border-radius: 10px;
-  font-size: 12px;
-}
-
-@keyframes characterEnter {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes floating {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes auraPulse {
-  0%, 100% {
-    opacity: .55;
-    transform: scale(.95);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-/* HISTORIA */
-
-.story-screen {
-  background:
-    linear-gradient(to bottom, rgba(7,9,26,.15), rgba(7,9,26,.9)),
-    radial-gradient(ellipse at 50% 10%, #50507e, #202447 48%, #080916);
-  align-items: flex-start;
-}
-
-.story-content {
-  width: min(100%, 1100px);
-  margin: auto;
-}
-
-/* MARCO DE LA HISTORIA */
-
-.story-frame {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid #c5b1ed66;
-  border-radius: 18px;
-  background: rgba(9, 11, 31, .96);
-  box-shadow: 0 15px 55px #0005;
-}
-
-/* ESCENARIO DEL PALACIO */
-
-.scene {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  aspect-ratio: 2.5 / 1;
-  min-height: 420px;
-  overflow: hidden;
-  background: #11172d;
-}
-
-.castle-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  z-index: -2;
-  filter: brightness(.92) saturate(1.08);
-}
-
-.castle-fallback {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  color: #ffe0e0;
-  background: rgba(30, 10, 30, .85);
-  text-align: center;
-  font-size: 13px;
-}
-
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(8, 10, 28, .04) 0%,
-    rgba(8, 10, 28, .02) 55%,
-    rgba(8, 10, 28, .18) 78%,
-    rgba(8, 10, 28, .35) 100%
-  );
-}
-
-/* SUELO DE LA ENTRADA */
-
-.scene-ground {
-  position: absolute;
-  z-index: 1;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 12%;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(12, 14, 34, .16) 35%,
-    rgba(8, 10, 25, .42)
-  );
-}
-
-/* ECLÚMINA CENTRADA */
-
-.story-character {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 0;
-  height: 76%;
-  width: auto;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  pointer-events: none;
-  margin: 0;
-  transform: translateX(-50%);
-}
+```html
+/* AURA EN EL SUELO */
 
 .story-character::before {
   content: "";
@@ -520,6 +22,8 @@ h1, h2, h3 {
   filter: blur(13px);
 }
 
+/* SOMBRA DE CONTACTO */
+
 .story-character::after {
   content: "";
   position: absolute;
@@ -534,26 +38,27 @@ h1, h2, h3 {
   filter: blur(6px);
 }
 
+/* IMAGEN DE ECLÚMINA */
+
 .story-character-image {
   position: relative;
   z-index: 2;
   display: block;
   height: 100%;
   width: auto;
-  max-width: 38vw;
+  max-width: min(48vw, 440px);
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 0 22px #b4a1ff66);
   transform-origin: center bottom;
 }
 
-/* EXPRESIONES */
+/* EXPRESIONES SIN ELEVAR LOS PIES */
 
 .story-character.expression-neutral .story-character-image {
   animation: characterBreathing 4s ease-in-out infinite;
 }
 
-.story-character.expression-happy .story-character-image,
 .story-character.expression-enthusiasm .story-character-image {
   animation: happyMovement 1.5s ease-in-out infinite;
 }
@@ -562,12 +67,10 @@ h1, h2, h3 {
   animation: surprisedMovement .65s ease-in-out 2;
 }
 
-.story-character.expression-serious .story-character-image,
 .story-character.expression-serene .story-character-image {
   animation: seriousMovement 3s ease-in-out infinite;
 }
 
-.story-character.expression-sad .story-character-image,
 .story-character.expression-delicate .story-character-image {
   animation: sadMovement 3s ease-in-out infinite;
 }
@@ -612,10 +115,10 @@ h1, h2, h3 {
 
 @keyframes curiousMovement {
   0%, 100% { transform: scale(1) rotate(0); }
-  50% { transform: scale(1.008) rotate(-.6deg); }
+  50% { transform: scale(1.008) rotate(.5deg); }
 }
 
-/* DIÁLOGO DEBAJO DEL ESCENARIO */
+/* PANEL DE DIÁLOGO: FUERA DEL ESCENARIO */
 
 .dialogue-area {
   position: relative;
@@ -718,12 +221,12 @@ h1, h2, h3 {
   }
 
   .scene {
-    aspect-ratio: 4 / 3;
-    min-height: 360px;
+    height: clamp(350px, 54vh, 500px);
   }
 
   .story-character {
-    height: 72%;
+    right: 4%;
+    height: 92%;
   }
 
   .story-character-image {
@@ -732,6 +235,10 @@ h1, h2, h3 {
 
   .dialogue-area {
     padding: 20px;
+  }
+
+  .dialogue-box {
+    padding: 0;
   }
 
   .character-frame {
@@ -757,16 +264,16 @@ h1, h2, h3 {
   }
 
   .scene {
-    aspect-ratio: 4 / 3;
-    min-height: 330px;
+    height: 390px;
   }
 
   .story-character {
-    height: 70%;
+    right: 2%;
+    height: 88%;
   }
 
   .story-character-image {
-    max-width: 62vw;
+    max-width: 60vw;
   }
 
   .dialogue-area {
@@ -794,7 +301,6 @@ h1, h2, h3 {
 
 <section id="menu" class="screen menu-scene active">
   <div class="content">
-
     <div class="menu-emblem">✧</div>
 
     <p class="eyebrow">UN UNIVERSO, INFINITOS DESTINOS</p>
@@ -819,7 +325,6 @@ h1, h2, h3 {
     <button class="btn secondary" onclick="showScreen('credits')">
       Créditos
     </button>
-
   </div>
 </section>
 
@@ -866,24 +371,17 @@ h1, h2, h3 {
           <label for="characterSpecies">¿Qué especie eres?</label>
 
           <select id="characterSpecies">
-            <option value="Humana">Humana</option>
-            <option value="Humano">Humano</option>
-            <option value="Loba">Loba</option>
-            <option value="Lobo">Lobo</option>
-            <option value="Gata">Gata</option>
-            <option value="Gato">Gato</option>
-            <option value="Ángel">Ángel</option>
-            <option value="Demonio">Demonio</option>
-            <option value="Dragona">Dragona</option>
-            <option value="Dragón">Dragón</option>
-            <option value="Serpiente">Serpiente</option>
-            <option value="Víbora">Víbora</option>
-            <option value="Puma">Puma</option>
-            <option value="Lince">Lince</option>
-            <option value="Cierva">Cierva</option>
-            <option value="Ciervo">Ciervo</option>
-            <option value="Sirena">Sirena</option>
-            <option value="Tritón">Tritón</option>
+            <option value="wolf">Lobo / Loba</option>
+            <option value="cat">Gato / Gata</option>
+            <option value="angel">Ángel</option>
+            <option value="demon">Demonio</option>
+            <option value="human">Humano / Humana</option>
+            <option value="dragon">Dragón / Dragona</option>
+            <option value="snake">Serpiente / Víbora</option>
+            <option value="puma">Puma</option>
+            <option value="lynx">Lince</option>
+            <option value="deer">Ciervo / Cierva</option>
+            <option value="merfolk">Tritón / Sirena</option>
           </select>
         </div>
 
@@ -922,9 +420,9 @@ h1, h2, h3 {
 
       <img
         class="character-image"
-        src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-presentacion.png"
+        src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-Ecl%C3%BAmina%2C%20Emperatriz%20y%20Soberana%20Suprema.jpeg"
         alt="Eclúmina, Emperatriz y Soberana Suprema de Eclúmin"
-        onerror="showImageError(this, 'imageError', 'eclumina-presentacion.png')"
+        onerror="showImageError(this, 'imageError', 'eclumina-Eclúmina, Emperatriz y Soberana Suprema.jpeg')"
       >
 
       <p id="imageError" class="image-error" hidden></p>
@@ -958,7 +456,11 @@ h1, h2, h3 {
 
     <p class="eyebrow">✧ UNA NAVIDAD EN ECLÚMIN ✧</p>
 
+    <!-- MARCO DE LA ESCENA Y EL DIÁLOGO -->
+
     <div class="story-frame">
+
+      <!-- ESCENARIO: SOLAMENTE EL PALACIO Y ECLÚMINA -->
 
       <div class="scene">
 
@@ -978,8 +480,10 @@ h1, h2, h3 {
           <img
             class="story-character-image"
             id="storyCharacterImage"
+            data-expression="neutral"
             src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
             alt="Eclúmina conversando con el visitante"
+            onerror="showImageError(this, 'storyImageError', 'eclumina-historia.png')"
           >
 
           <div
@@ -991,6 +495,8 @@ h1, h2, h3 {
         </div>
 
       </div>
+
+      <!-- DIÁLOGO: FUERA DEL ESCENARIO -->
 
       <div class="dialogue-area">
 
@@ -1105,449 +611,3 @@ h1, h2, h3 {
 
   </div>
 </section>
-
-<script>
-
-/* NIEVE */
-
-const snow = document.getElementById('snow');
-
-for (let i = 0; i < 65; i++) {
-  const flake = document.createElement('span');
-
-  flake.className = 'snowflake';
-  flake.textContent = '❄';
-
-  flake.style.left = Math.random() * 100 + '%';
-  flake.style.fontSize = (7 + Math.random() * 12) + 'px';
-  flake.style.animationDuration = (6 + Math.random() * 12) + 's';
-  flake.style.animationDelay = (Math.random() * 10) + 's';
-
-  snow.appendChild(flake);
-}
-
-/* ERRORES DE IMÁGENES */
-
-function showImageError(image, errorId, fileName) {
-  image.style.display = 'none';
-
-  const error = document.getElementById(errorId);
-
-  if (!error) return;
-
-  error.hidden = false;
-
-  if (errorId === 'castleFallback') {
-    error.style.display = 'flex';
-  }
-
-  error.textContent =
-    'No se pudo cargar "' + fileName +
-    '". Comprueba que el archivo exista en el repositorio y que su nombre y extensión sean correctos.';
-}
-
-/* CAMBIO DE PANTALLAS */
-
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
-
-  const target = document.getElementById(id);
-
-  if (target) {
-    target.classList.add('active');
-  }
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-}
-
-/* DATOS DEL VISITANTE */
-
-let visitor = {
-  name: 'Viajero',
-  species: 'visitante'
-};
-
-/* GUARDAR DATOS */
-
-function saveCharacter() {
-  const nameInput = document.getElementById('characterName');
-  const speciesInput = document.getElementById('characterSpecies');
-
-  const name = nameInput.value.trim();
-  const species = speciesInput.value;
-
-  if (!name || !/\p{L}/u.test(name)) {
-    alert('Escribe un nombre válido antes de continuar.');
-    nameInput.focus();
-    return;
-  }
-
-  if (!species) {
-    alert('Selecciona una especie antes de continuar.');
-    speciesInput.focus();
-    return;
-  }
-
-  visitor = {
-    name: name,
-    species: species
-  };
-
-  showScreen('presentation');
-}
-
-/* PERSONALIZAR TEXTO */
-
-function personalizeText(text) {
-  return text
-    .replaceAll('{nombre}', visitor.name)
-    .replaceAll('{especie}', visitor.species);
-}
-
-/* IMÁGENES DE ECLÚMINA */
-
-const STORY_CHARACTER_IMAGES = {
-  neutral:
-    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png',
-
-  surprised:
-    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-sorpresa.png',
-
-  enthusiasm:
-    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-entusiasmo.png',
-
-  curious:
-    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-Curiosa.png',
-
-  warm:
-    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-calidez.png',
-
-  delicate:
-    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-mira%20m%C3%A1s%20delicada.png',
-
-  serene:
-    'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-expresi%C3%B3n%20serena.png'
-};
-
-/* NOMBRES DE ARCHIVOS PARA MENSAJES DE ERROR */
-
-const STORY_CHARACTER_FILES = {
-  neutral: 'eclumina-historia.png',
-  surprised: 'eclumina-sorpresa.png',
-  enthusiasm: 'eclumina-entusiasmo.png',
-  curious: 'eclumina-Curiosa.png',
-  warm: 'eclumina-calidez.png',
-  delicate: 'eclumina-mira más delicada.png',
-  serene: 'eclumina-expresión serena.png'
-};
-
-/* CONFIGURACIÓN DE EXPRESIONES */
-
-const expressions = {
-
-  neutral: {
-    className: 'expression-neutral',
-    caption: 'Eclúmina te observa con tranquilidad.'
-  },
-
-  enthusiasm: {
-    className: 'expression-enthusiasm',
-    caption: 'Eclúmina sonríe con entusiasmo.'
-  },
-
-  surprised: {
-    className: 'expression-surprised',
-    caption: 'Eclúmina abre los ojos con sorpresa al descubrir tu llegada.'
-  },
-
-  curious: {
-    className: 'expression-curious',
-    caption: 'Eclúmina te observa con una mirada curiosa.'
-  },
-
-  serene: {
-    className: 'expression-serene',
-    caption: 'Eclúmina adopta una expresión serena.'
-  },
-
-  delicate: {
-    className: 'expression-delicate',
-    caption: 'Su mirada se vuelve más delicada.'
-  },
-
-  warm: {
-    className: 'expression-warm',
-    caption: 'Eclúmina te mira con calidez.'
-  }
-
-};
-
-/* CAMBIAR EXPRESIÓN E IMAGEN */
-
-function setExpression(expressionName) {
-
-  const character = document.getElementById('storyCharacter');
-  const characterImage = document.getElementById('storyCharacterImage');
-  const error = document.getElementById('storyImageError');
-
-  const selectedExpression =
-    expressions[expressionName] || expressions.neutral;
-
-  const selectedImage =
-    STORY_CHARACTER_IMAGES[expressionName] ||
-    STORY_CHARACTER_IMAGES.neutral;
-
-  const selectedFile =
-    STORY_CHARACTER_FILES[expressionName] ||
-    STORY_CHARACTER_FILES.neutral;
-
-  /* Actualizar clases de animación */
-
-  character.className =
-    'story-character ' + selectedExpression.className;
-
-  /* Actualizar descripción de la imagen */
-
-  const altDescriptions = {
-    neutral: 'Eclúmina con una expresión tranquila.',
-    surprised: 'Eclúmina sorprendida por la llegada de un visitante.',
-    enthusiasm: 'Eclúmina mostrando entusiasmo.',
-    curious: 'Eclúmina con una mirada curiosa.',
-    warm: 'Eclúmina mostrando una expresión cálida.',
-    delicate: 'Eclúmina con una mirada delicada.',
-    serene: 'Eclúmina con una expresión serena.'
-  };
-
-  characterImage.alt =
-    altDescriptions[expressionName] ||
-    altDescriptions.neutral;
-
-  /* Ocultar errores anteriores */
-
-  error.hidden = true;
-  error.textContent = '';
-  characterImage.style.display = 'block';
-
-  /* Cargar la imagen correspondiente */
-
-  if (characterImage.dataset.expression !== expressionName) {
-
-    characterImage.dataset.expression = expressionName;
-
-    characterImage.onerror = function() {
-      this.style.display = 'none';
-
-      error.hidden = false;
-
-      error.textContent =
-        'No se pudo cargar "' + selectedFile +
-        '". Comprueba que el nombre del archivo coincida exactamente con el del repositorio.';
-    };
-
-    characterImage.onload = function() {
-      this.style.display = 'block';
-      error.hidden = true;
-    };
-
-    characterImage.src = selectedImage;
-  }
-
-  /* Actualizar descripción de expresión */
-
-  document.getElementById('expressionCaption').textContent =
-    selectedExpression.caption;
-}
-
-/* INICIAR HISTORIA */
-
-function beginStory() {
-  showScreen('story');
-  renderScene('arrival');
-}
-
-/* ESCENAS */
-
-const scenes = {
-
-  arrival: {
-    label: 'El reino de Eclúmin',
-    expression: 'surprised',
-    speaker: 'Eclúmina',
-    text: 'Vaya... parece que tenemos una visita inesperada.\n\nBienvenido a Eclúmin, {nombre}. Has llegado en una noche bastante especial.',
-    choices: [
-      { text: '¡Es un lugar precioso!', next: 'beautiful' },
-      { text: '¿Dónde estoy exactamente?', next: 'where' }
-    ]
-  },
-
-  beautiful: {
-    label: 'El reino de Eclúmin',
-    expression: 'enthusiasm',
-    speaker: 'Eclúmina',
-    text: 'Me alegra que te guste, {nombre}. Este lugar guarda innumerables historias, y cada rincón tiene algo que contar.',
-    choices: [
-      { text: '¿Qué clase de historias?', next: 'universe' },
-      { text: '¿Tú eres la encargada de este lugar?', next: 'sovereign' }
-    ]
-  },
-
-  where: {
-    label: 'El reino de Eclúmin',
-    expression: 'curious',
-    speaker: 'Eclúmina',
-    text: 'Te encuentras en Eclúmin, un universo donde distintos mundos, seres e historias coexisten. Un lugar que nunca deja de transformarse.\n\nY por lo que veo, tú eres {especie}, ¿verdad?',
-    choices: [
-      { text: '¿Y tú eres la encargada de todo esto?', next: 'sovereign' },
-      { text: 'Me gustaría conocer esos mundos.', next: 'worlds' }
-    ]
-  },
-
-  universe: {
-    label: 'Un universo de posibilidades',
-    expression: 'warm',
-    speaker: 'Eclúmina',
-    text: 'Existen mundos distintos, personajes con sus propias historias y lugares que quizá todavía no has descubierto.\n\nY aunque cada uno tiene su propia esencia, todos forman parte de algo mucho más grande.',
-    choices: [
-      { text: '¿Y tú eres la encargada de todo esto?', next: 'sovereign' },
-      { text: 'Me gustaría conocer esos mundos.', next: 'worlds' }
-    ]
-  },
-
-  sovereign: {
-    label: 'La soberana de Eclúmin',
-    expression: 'serene',
-    speaker: 'Eclúmina',
-    text: 'Soy Eclúmina, Emperatriz y Soberana Suprema de este universo. Eclúmin es mi esencia, y su existencia está ligada a la mía.',
-    choices: [
-      { text: 'Es un honor conocerte.', next: 'christmas' },
-      { text: 'Me gustaría conocer más de Eclúmin.', next: 'worlds' }
-    ]
-  },
-
-  worlds: {
-    label: 'Un universo de posibilidades',
-    expression: 'enthusiasm',
-    speaker: 'Eclúmina',
-    text: 'Entonces espero que tengas curiosidad, {nombre}. Aquí siempre habrá algo nuevo por descubrir. Después de todo, una historia nunca termina cuando aparece una nueva puerta.',
-    choices: [
-      { text: 'Quiero seguir descubriendo.', next: 'christmas' }
-    ]
-  },
-
-  christmas: {
-    label: 'La Navidad en Eclúmin',
-    expression: 'warm',
-    speaker: 'Eclúmina',
-    text: 'Pero dejemos las presentaciones por un momento. Hoy no es una noche cualquiera.\n\nLa Navidad ha llegado a Eclúmin, y nuestros habitantes llevan días preparando esta celebración.\n\nHay luces por todas partes, adornos, regalos y, por supuesto, algunas sorpresas.',
-    choices: [
-      { text: '¡Quiero verlo todo!', next: 'celebrate' },
-      { text: '¿Todos celebran la Navidad aquí?', next: 'traditions' }
-    ]
-  },
-
-  celebrate: {
-    label: 'Preparativos navideños',
-    expression: 'enthusiasm',
-    speaker: 'Eclúmina',
-    text: '¡Ja, ja! Veo que tienes entusiasmo, {nombre}. Entonces no perdamos más tiempo. Hay mucho que mostrarte.',
-    choices: [
-      { text: '¡Vamos!', next: 'meaning' }
-    ]
-  },
-
-  traditions: {
-    label: 'Preparativos navideños',
-    expression: 'warm',
-    speaker: 'Eclúmina',
-    text: 'Cada habitante tiene su propia manera de vivir estas fechas. Algunos disfrutan de las reuniones, otros de los pequeños detalles y otros simplemente encuentran alegría en compartir un momento con los demás.',
-    choices: [
-      { text: 'Eso suena muy bonito.', next: 'meaning' }
-    ]
-  },
-
-  meaning: {
-    label: 'Antes de la celebración',
-    expression: 'serene',
-    speaker: 'Eclúmina',
-    text: '¿Sabes? Hay algo que siempre me ha parecido especial de estas fechas.\n\nNo son solamente los regalos, las decoraciones o las celebraciones. Son los momentos que compartimos, las personas que encontramos y los recuerdos que construimos.',
-    choices: [
-      { text: '¿Y qué significa la Navidad para ti?', next: 'answer' }
-    ]
-  },
-
-  answer: {
-    label: 'Antes de la celebración',
-    expression: 'warm',
-    speaker: 'Eclúmina',
-    text: 'Para mí, significa recordar que incluso en medio de la oscuridad puede existir luz. Que las diferencias no tienen por qué separarnos y que siempre podemos encontrar motivos para compartir algo bueno.',
-    choices: [
-      { text: 'Me gustaría recordar eso.', next: 'farewell' }
-    ]
-  },
-
-  farewell: {
-    label: 'Un deseo para ti',
-    expression: 'delicate',
-    speaker: 'Eclúmina',
-    text: 'Me alegra que hayas compartido esta noche conmigo, {nombre}.\n\nAntes de despedirnos, quisiera regalarte unas palabras. No son un hechizo ni una promesa... simplemente un deseo sincero para ti.',
-    choices: [
-      { text: 'Quiero escucharlas.', next: 'final' }
-    ]
-  }
-
-};
-
-/* MOSTRAR ESCENA */
-
-function renderScene(sceneId) {
-
-  if (sceneId === 'final') {
-    showScreen('final');
-    return;
-  }
-
-  const scene = scenes[sceneId];
-
-  if (!scene) return;
-
-  document.getElementById('sceneLabel').textContent =
-    scene.label;
-
-  document.getElementById('speaker').textContent =
-    scene.speaker;
-
-  document.getElementById('dialogue').textContent =
-    personalizeText(scene.text);
-
-  setExpression(scene.expression);
-
-  const choices = document.getElementById('choices');
-
-  choices.innerHTML = '';
-
-  scene.choices.forEach(choice => {
-
-    const button = document.createElement('button');
-
-    button.className = 'btn';
-    button.textContent = choice.text;
-
-    button.onclick = () => {
-      renderScene(choice.next);
-    };
-
-    choices.appendChild(button);
-
-  });
-
-}
-
-</script>
-
-</body>
-</html>
