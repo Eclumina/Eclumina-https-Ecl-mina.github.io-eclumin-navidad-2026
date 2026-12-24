@@ -15,7 +15,7 @@
   --purple: #a58bff;
   --gold: #e9cf91;
   --dark: #090b19;
-  --panel: rgba(19, 20, 43, .94);
+  --panel: rgba(19, 20, 43, .97);
   --light: #eeeaff;
   --muted: #c6c0df;
 }
@@ -328,6 +328,27 @@ h1, h2, h3 {
   transform-origin: center bottom;
 }
 
+.character-name {
+  font-family: 'Cinzel', serif;
+  color: #eeeaff;
+  font-size: 27px;
+  letter-spacing: 5px;
+}
+
+.character-title {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-top: 12px;
+}
+
+.character-quote {
+  color: var(--muted);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin: 15px 0 25px;
+}
+
 .image-error {
   position: absolute;
   z-index: 5;
@@ -367,29 +388,6 @@ h1, h2, h3 {
   }
 }
 
-.character-name {
-  font-size: clamp(30px, 6vw, 48px);
-  letter-spacing: 5px;
-  color: #f0eaff;
-  text-shadow: 0 0 25px #b29cff88;
-}
-
-.character-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  color: var(--gold);
-  margin-top: 10px;
-}
-
-.character-quote {
-  margin: 22px auto;
-  max-width: 520px;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: #c9c2df;
-  font-size: 17px;
-}
-
 /* HISTORIA */
 
 .story-screen {
@@ -404,7 +402,7 @@ h1, h2, h3 {
   margin: auto;
 }
 
-/* MARCO COMPLETO DE LA HISTORIA */
+/* MARCO DE LA HISTORIA */
 
 .story-frame {
   width: 100%;
@@ -415,28 +413,27 @@ h1, h2, h3 {
   box-shadow: 0 15px 55px #0005;
 }
 
-/* ESCENARIO SUPERIOR */
+/* ESCENARIO DEL PALACIO */
 
 .scene {
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: clamp(390px, 62vh, 650px);
+  aspect-ratio: 2.5 / 1;
+  min-height: 420px;
   overflow: hidden;
-  background: linear-gradient(to bottom, #171d43, #273456 65%, #11172d);
+  background: #11172d;
 }
-
-/* IMAGEN DEL PALACIO */
 
 .castle-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   z-index: -2;
-  filter: brightness(.88) saturate(1.08);
+  filter: brightness(.92) saturate(1.08);
 }
 
 .castle-fallback {
@@ -468,7 +465,7 @@ h1, h2, h3 {
   );
 }
 
-/* SUELO VISUAL */
+/* SUELO DE LA ENTRADA */
 
 .scene-ground {
   position: absolute;
@@ -486,23 +483,22 @@ h1, h2, h3 {
   );
 }
 
-/* ECLÚMINA */
+/* ECLÚMINA CENTRADA */
 
 .story-character {
   position: absolute;
   z-index: 3;
-  right: 10%;
+  left: 50%;
   bottom: 0;
-  height: 94%;
+  height: 76%;
   width: auto;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   pointer-events: none;
   margin: 0;
+  transform: translateX(-50%);
 }
-
-/* AURA EN EL SUELO */
 
 .story-character::before {
   content: "";
@@ -523,8 +519,6 @@ h1, h2, h3 {
   filter: blur(13px);
 }
 
-/* SOMBRA DE CONTACTO */
-
 .story-character::after {
   content: "";
   position: absolute;
@@ -539,28 +533,26 @@ h1, h2, h3 {
   filter: blur(6px);
 }
 
-/* IMAGEN DE ECLÚMINA */
-
 .story-character-image {
   position: relative;
   z-index: 2;
   display: block;
   height: 100%;
   width: auto;
-  max-width: min(48vw, 440px);
+  max-width: 38vw;
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 0 22px #b4a1ff66);
   transform-origin: center bottom;
 }
 
-/* ANIMACIONES DE EXPRESIONES */
+/* EXPRESIONES */
 
 .story-character.expression-neutral .story-character-image {
   animation: characterBreathing 4s ease-in-out infinite;
 }
 
-.story-character.expression-enthusiasm .story-character-image {
+.story-character.expression-happy .story-character-image {
   animation: happyMovement 1.5s ease-in-out infinite;
 }
 
@@ -568,11 +560,11 @@ h1, h2, h3 {
   animation: surprisedMovement .65s ease-in-out 2;
 }
 
-.story-character.expression-serene .story-character-image {
+.story-character.expression-serious .story-character-image {
   animation: seriousMovement 3s ease-in-out infinite;
 }
 
-.story-character.expression-delicate .story-character-image {
+.story-character.expression-sad .story-character-image {
   animation: sadMovement 3s ease-in-out infinite;
 }
 
@@ -582,6 +574,10 @@ h1, h2, h3 {
 
 .story-character.expression-curious .story-character-image {
   animation: curiousMovement 3s ease-in-out infinite;
+}
+
+.story-character.expression-delicate .story-character-image {
+  animation: sadMovement 3s ease-in-out infinite;
 }
 
 @keyframes characterBreathing {
@@ -616,10 +612,10 @@ h1, h2, h3 {
 
 @keyframes curiousMovement {
   0%, 100% { transform: scale(1) rotate(0); }
-  50% { transform: scale(1.008) rotate(.5deg); }
+  50% { transform: scale(1.008) rotate(-.6deg); }
 }
 
-/* PANEL DE DIÁLOGO */
+/* DIÁLOGO DEBAJO DEL ESCENARIO */
 
 .dialogue-area {
   position: relative;
@@ -722,12 +718,12 @@ h1, h2, h3 {
   }
 
   .scene {
-    height: clamp(350px, 54vh, 500px);
+    aspect-ratio: 4 / 3;
+    min-height: 360px;
   }
 
   .story-character {
-    right: 4%;
-    height: 92%;
+    height: 72%;
   }
 
   .story-character-image {
@@ -736,10 +732,6 @@ h1, h2, h3 {
 
   .dialogue-area {
     padding: 20px;
-  }
-
-  .dialogue-box {
-    padding: 0;
   }
 
   .character-frame {
@@ -765,16 +757,16 @@ h1, h2, h3 {
   }
 
   .scene {
-    height: 390px;
+    aspect-ratio: 4 / 3;
+    min-height: 330px;
   }
 
   .story-character {
-    right: 2%;
-    height: 88%;
+    height: 70%;
   }
 
   .story-character-image {
-    max-width: 60vw;
+    max-width: 62vw;
   }
 
   .dialogue-area {
@@ -802,6 +794,7 @@ h1, h2, h3 {
 
 <section id="menu" class="screen menu-scene active">
   <div class="content">
+
     <div class="menu-emblem">✧</div>
 
     <p class="eyebrow">UN UNIVERSO, INFINITOS DESTINOS</p>
@@ -826,6 +819,7 @@ h1, h2, h3 {
     <button class="btn secondary" onclick="showScreen('credits')">
       Créditos
     </button>
+
   </div>
 </section>
 
@@ -872,17 +866,24 @@ h1, h2, h3 {
           <label for="characterSpecies">¿Qué especie eres?</label>
 
           <select id="characterSpecies">
-            <option value="wolf">Lobo / Loba</option>
-            <option value="cat">Gato / Gata</option>
-            <option value="angel">Ángel</option>
-            <option value="demon">Demonio</option>
-            <option value="human">Humano / Humana</option>
-            <option value="dragon">Dragón / Dragona</option>
-            <option value="snake">Serpiente / Víbora</option>
-            <option value="puma">Puma</option>
-            <option value="lynx">Lince</option>
-            <option value="deer">Ciervo / Cierva</option>
-            <option value="merfolk">Tritón / Sirena</option>
+            <option value="Humana">Humana</option>
+            <option value="Humano">Humano</option>
+            <option value="Loba">Loba</option>
+            <option value="Lobo">Lobo</option>
+            <option value="Gata">Gata</option>
+            <option value="Gato">Gato</option>
+            <option value="Ángel">Ángel</option>
+            <option value="Demonio">Demonio</option>
+            <option value="Dragona">Dragona</option>
+            <option value="Dragón">Dragón</option>
+            <option value="Serpiente">Serpiente</option>
+            <option value="Víbora">Víbora</option>
+            <option value="Puma">Puma</option>
+            <option value="Lince">Lince</option>
+            <option value="Cierva">Cierva</option>
+            <option value="Ciervo">Ciervo</option>
+            <option value="Sirena">Sirena</option>
+            <option value="Tritón">Tritón</option>
           </select>
         </div>
 
@@ -959,8 +960,6 @@ h1, h2, h3 {
 
     <div class="story-frame">
 
-      <!-- ESCENARIO -->
-
       <div class="scene">
 
         <img
@@ -974,17 +973,14 @@ h1, h2, h3 {
 
         <div class="scene-ground"></div>
 
-        <!-- PERSONAJE -->
-
         <div class="story-character expression-neutral" id="storyCharacter">
 
           <img
             class="story-character-image"
             id="storyCharacterImage"
-            data-expression="neutral"
             src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
             alt="Eclúmina conversando con el visitante"
-            onerror="showImageError(this, 'storyImageError', 'eclumina-historia.png')"
+            onerror="showStoryImageError(this)"
           >
 
           <div
@@ -996,8 +992,6 @@ h1, h2, h3 {
         </div>
 
       </div>
-
-      <!-- DIÁLOGO FUERA DEL ESCENARIO -->
 
       <div class="dialogue-area">
 
@@ -1133,7 +1127,7 @@ for (let i = 0; i < 65; i++) {
   snow.appendChild(flake);
 }
 
-/* AVISOS DE IMÁGENES */
+/* ERRORES DE IMÁGENES */
 
 function showImageError(image, errorId, fileName) {
   image.style.display = 'none';
@@ -1151,6 +1145,21 @@ function showImageError(image, errorId, fileName) {
   error.textContent =
     'No se pudo cargar "' + fileName +
     '". Comprueba que el archivo exista en el repositorio y que su nombre y extensión sean correctos.';
+}
+
+/* ERROR DE IMAGEN DE ECLÚMINA */
+
+function showStoryImageError(image) {
+  image.style.display = 'none';
+
+  const error = document.getElementById('storyImageError');
+
+  if (!error) return;
+
+  error.hidden = false;
+
+  error.textContent =
+    'No se pudo cargar la imagen de Eclúmina. Comprueba que el archivo de la expresión correspondiente esté en el repositorio.';
 }
 
 /* CAMBIO DE PANTALLAS */
@@ -1176,47 +1185,33 @@ function showScreen(id) {
 
 let visitor = {
   name: 'Viajero',
-  species: 'human',
-  speciesName: 'Humano / Humana'
+  species: 'visitante'
 };
-
-/* ESPECIES */
-
-function getSpeciesName(species) {
-  const names = {
-    wolf: 'Lobo / Loba',
-    cat: 'Gato / Gata',
-    angel: 'Ángel',
-    demon: 'Demonio',
-    human: 'Humano / Humana',
-    dragon: 'Dragón / Dragona',
-    snake: 'Serpiente / Víbora',
-    puma: 'Puma',
-    lynx: 'Lince',
-    deer: 'Ciervo / Cierva',
-    merfolk: 'Tritón / Sirena'
-  };
-
-  return names[species] || 'Viajero';
-}
 
 /* GUARDAR DATOS */
 
 function saveCharacter() {
   const nameInput = document.getElementById('characterName');
-  const species = document.getElementById('characterSpecies').value;
-  const name = nameInput.value.trim();
+  const speciesInput = document.getElementById('characterSpecies');
 
-  if (!name) {
+  const name = nameInput.value.trim();
+  const species = speciesInput.value;
+
+  if (!name || !/\p{L}/u.test(name)) {
+    alert('Escribe un nombre válido antes de continuar.');
     nameInput.focus();
-    nameInput.placeholder = 'Primero escribe tu nombre';
+    return;
+  }
+
+  if (!species) {
+    alert('Selecciona una especie antes de continuar.');
+    speciesInput.focus();
     return;
   }
 
   visitor = {
     name: name,
-    species: species,
-    speciesName: getSpeciesName(species)
+    species: species
   };
 
   showScreen('presentation');
@@ -1227,10 +1222,10 @@ function saveCharacter() {
 function personalizeText(text) {
   return text
     .replaceAll('{nombre}', visitor.name)
-    .replaceAll('{especie}', visitor.speciesName);
+    .replaceAll('{especie}', visitor.species);
 }
 
-/* IMÁGENES DE LAS EXPRESIONES */
+/* IMÁGENES DE ECLÚMINA */
 
 const STORY_CHARACTER_IMAGES = {
   neutral: 'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png',
@@ -1248,7 +1243,7 @@ const STORY_CHARACTER_IMAGES = {
   serene: 'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-expresi%C3%B3n%20serena.png'
 };
 
-/* NOMBRES EXACTOS DE LOS ARCHIVOS */
+/* NOMBRES DE ARCHIVOS */
 
 const STORY_CHARACTER_FILES = {
   neutral: 'eclumina-historia.png',
@@ -1263,91 +1258,93 @@ const STORY_CHARACTER_FILES = {
 /* EXPRESIONES */
 
 const expressions = {
+
   neutral: {
     className: 'expression-neutral',
     caption: 'Eclúmina te observa con curiosidad.',
-    alt: 'Eclúmina con una expresión neutral.'
+    image: STORY_CHARACTER_IMAGES.neutral
   },
 
   enthusiasm: {
-    className: 'expression-enthusiasm',
+    className: 'expression-happy',
     caption: 'Eclúmina sonríe con entusiasmo.',
-    alt: 'Eclúmina con una expresión entusiasta.'
+    image: STORY_CHARACTER_IMAGES.enthusiasm
   },
 
   surprised: {
     className: 'expression-surprised',
-    caption: 'Eclúmina parece sorprendida.',
-    alt: 'Eclúmina con una expresión de sorpresa.'
+    caption: 'Eclúmina abre los ojos con sorpresa al descubrir tu llegada.',
+    image: STORY_CHARACTER_IMAGES.surprised
   },
 
   curious: {
     className: 'expression-curious',
-    caption: 'Eclúmina te observa con curiosidad.',
-    alt: 'Eclúmina con una expresión curiosa.'
+    caption: 'Eclúmina inclina ligeramente la cabeza, interesada en conocerte.',
+    image: STORY_CHARACTER_IMAGES.curious
   },
 
-  warm: {
-    className: 'expression-warm',
-    caption: 'Eclúmina te mira con calidez.',
-    alt: 'Eclúmina con una expresión cálida.'
+  serene: {
+    className: 'expression-serious',
+    caption: 'Eclúmina adopta una expresión serena.',
+    image: STORY_CHARACTER_IMAGES.serene
   },
 
   delicate: {
     className: 'expression-delicate',
     caption: 'Su mirada se vuelve más delicada.',
-    alt: 'Eclúmina con una expresión delicada.'
+    image: STORY_CHARACTER_IMAGES.delicate
   },
 
-  serene: {
-    className: 'expression-serene',
-    caption: 'Eclúmina adopta una expresión serena.',
-    alt: 'Eclúmina con una expresión serena.'
+  warm: {
+    className: 'expression-warm',
+    caption: 'Eclúmina te mira con calidez.',
+    image: STORY_CHARACTER_IMAGES.warm
   }
+
 };
 
-/* CAMBIAR EXPRESIÓN E IMAGEN */
+/* CAMBIAR EXPRESIÓN */
 
 function setExpression(expressionName) {
+
   const character = document.getElementById('storyCharacter');
-  const image = document.getElementById('storyCharacterImage');
-  const imageError = document.getElementById('storyImageError');
+  const characterImage = document.getElementById('storyCharacterImage');
+  const error = document.getElementById('storyImageError');
 
-  const selectedName = expressions[expressionName]
-    ? expressionName
-    : 'neutral';
-
-  const expression = expressions[selectedName];
-  const imageUrl = STORY_CHARACTER_IMAGES[selectedName];
-  const fileName = STORY_CHARACTER_FILES[selectedName];
+  const expression =
+    expressions[expressionName] || expressions.neutral;
 
   character.classList.remove(
     'expression-neutral',
-    'expression-enthusiasm',
+    'expression-happy',
     'expression-surprised',
     'expression-curious',
-    'expression-warm',
+    'expression-serious',
     'expression-delicate',
-    'expression-serene'
+    'expression-warm'
   );
 
   character.classList.add(expression.className);
 
+  const newImage = expression.image;
+
+  if (characterImage.dataset.expression !== expressionName) {
+
+    characterImage.style.display = 'block';
+
+    error.hidden = true;
+
+    characterImage.dataset.expression = expressionName;
+
+    characterImage.src = newImage;
+
+  }
+
+  characterImage.alt =
+    'Eclúmina: ' + expressionName + '.';
+
   document.getElementById('expressionCaption').textContent =
     expression.caption;
-
-  image.alt = expression.alt;
-
-  if (image.dataset.expression !== selectedName) {
-    image.dataset.expression = selectedName;
-    image.style.display = 'block';
-    imageError.hidden = true;
-    image.src = imageUrl;
-
-    image.onerror = function () {
-      showImageError(image, 'storyImageError', fileName);
-    };
-  }
 }
 
 /* INICIAR HISTORIA */
