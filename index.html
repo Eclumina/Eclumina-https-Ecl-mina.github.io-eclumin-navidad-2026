@@ -329,6 +329,27 @@ h1, h2, h3 {
   transform-origin: center bottom;
 }
 
+.character-name {
+  font-family: 'Cinzel', serif;
+  color: #eeeaff;
+  font-size: 27px;
+  letter-spacing: 5px;
+}
+
+.character-title {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-top: 12px;
+}
+
+.character-quote {
+  color: var(--muted);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin: 15px 0 25px;
+}
+
 .image-error {
   position: absolute;
   z-index: 5;
@@ -405,8 +426,6 @@ h1, h2, h3 {
   background: #11172d;
 }
 
-/* PALACIO COMPLETO */
-
 .castle-image {
   position: absolute;
   inset: 0;
@@ -471,7 +490,6 @@ h1, h2, h3 {
   position: absolute;
   z-index: 3;
   left: 50%;
-  right: auto;
   bottom: 0;
   height: 76%;
   width: auto;
@@ -482,8 +500,6 @@ h1, h2, h3 {
   margin: 0;
   transform: translateX(-50%);
 }
-
-/* AURA EN EL SUELO */
 
 .story-character::before {
   content: "";
@@ -504,8 +520,6 @@ h1, h2, h3 {
   filter: blur(13px);
 }
 
-/* SOMBRA DE CONTACTO */
-
 .story-character::after {
   content: "";
   position: absolute;
@@ -520,8 +534,6 @@ h1, h2, h3 {
   filter: blur(6px);
 }
 
-/* IMAGEN DE ECLÚMINA */
-
 .story-character-image {
   position: relative;
   z-index: 2;
@@ -535,7 +547,7 @@ h1, h2, h3 {
   transform-origin: center bottom;
 }
 
-/* EXPRESIONES SIN ELEVAR LOS PIES */
+/* EXPRESIONES */
 
 .story-character.expression-neutral .story-character-image {
   animation: characterBreathing 4s ease-in-out infinite;
@@ -842,24 +854,24 @@ h1, h2, h3 {
           <label for="characterSpecies">¿Qué especie eres?</label>
 
           <select id="characterSpecies">
-            <option value="human">Humana</option>
-            <option value="human">Humano</option>
-            <option value="wolf">Loba</option>
-            <option value="wolf">Lobo</option>
-            <option value="cat">Gata</option>
-            <option value="cat">Gato</option>
-            <option value="angel">Ángel</option>
-            <option value="demon">Demonio</option>
-            <option value="dragon">Dragona</option>
-            <option value="dragon">Dragón</option>
-            <option value="snake">Serpiente</option>
-            <option value="snake">Víbora</option>
-            <option value="puma">Puma</option>
-            <option value="lynx">Lince</option>
-            <option value="deer">Cierva</option>
-            <option value="deer">Ciervo</option>
-            <option value="merfolk">Sirena</option>
-            <option value="merfolk">Tritón</option>
+            <option value="Humana">Humana</option>
+            <option value="Humano">Humano</option>
+            <option value="Loba">Loba</option>
+            <option value="Lobo">Lobo</option>
+            <option value="Gata">Gata</option>
+            <option value="Gato">Gato</option>
+            <option value="Ángel">Ángel</option>
+            <option value="Demonio">Demonio</option>
+            <option value="Dragona">Dragona</option>
+            <option value="Dragón">Dragón</option>
+            <option value="Serpiente">Serpiente</option>
+            <option value="Víbora">Víbora</option>
+            <option value="Puma">Puma</option>
+            <option value="Lince">Lince</option>
+            <option value="Cierva">Cierva</option>
+            <option value="Ciervo">Ciervo</option>
+            <option value="Sirena">Sirena</option>
+            <option value="Tritón">Tritón</option>
           </select>
         </div>
 
@@ -936,8 +948,6 @@ h1, h2, h3 {
 
     <div class="story-frame">
 
-      <!-- ESCENARIO SUPERIOR -->
-
       <div class="scene">
 
         <img
@@ -950,8 +960,6 @@ h1, h2, h3 {
         <div class="castle-fallback" id="castleFallback" hidden></div>
 
         <div class="scene-ground"></div>
-
-        <!-- ECLÚMINA CENTRADA -->
 
         <div class="story-character expression-neutral" id="storyCharacter">
 
@@ -972,8 +980,6 @@ h1, h2, h3 {
         </div>
 
       </div>
-
-      <!-- PANEL DE DIÁLOGO INDEPENDIENTE -->
 
       <div class="dialogue-area">
 
@@ -1152,47 +1158,29 @@ function showScreen(id) {
 
 let visitor = {
   name: 'Viajero',
-  species: 'human',
-  speciesName: 'Humano / Humana'
+  species: 'Humana'
 };
-
-/* ESPECIES */
-
-function getSpeciesName(species) {
-  const names = {
-    wolf: 'Lobo / Loba',
-    cat: 'Gato / Gata',
-    angel: 'Ángel',
-    demon: 'Demonio',
-    human: 'Humano / Humana',
-    dragon: 'Dragón / Dragona',
-    snake: 'Serpiente / Víbora',
-    puma: 'Puma',
-    lynx: 'Lince',
-    deer: 'Ciervo / Cierva',
-    merfolk: 'Tritón / Sirena'
-  };
-
-  return names[species] || 'Viajero';
-}
 
 /* GUARDAR DATOS */
 
 function saveCharacter() {
   const nameInput = document.getElementById('characterName');
-  const species = document.getElementById('characterSpecies').value;
-  const name = nameInput.value.trim();
+  const speciesInput = document.getElementById('characterSpecies');
 
-  if (!name) {
+  const name = nameInput.value.trim();
+  const species = speciesInput.value;
+
+  // Evitar nombres vacíos o formados únicamente por números.
+  if (!name || !/\p{L}/u.test(name)) {
     nameInput.focus();
-    nameInput.placeholder = 'Primero escribe tu nombre';
+    nameInput.value = '';
+    nameInput.placeholder = 'Escribe un nombre válido';
     return;
   }
 
   visitor = {
     name: name,
-    species: species,
-    speciesName: getSpeciesName(species)
+    species: species
   };
 
   showScreen('presentation');
@@ -1203,7 +1191,7 @@ function saveCharacter() {
 function personalizeText(text) {
   return text
     .replaceAll('{nombre}', visitor.name)
-    .replaceAll('{especie}', visitor.speciesName);
+    .replaceAll('{especie}', visitor.species);
 }
 
 /* EXPRESIONES */
@@ -1300,7 +1288,7 @@ const scenes = {
     label: 'El reino de Eclúmin',
     expression: 'neutral',
     speaker: 'Eclúmina',
-    text: 'Te encuentras en Eclúmin, un universo donde distintos mundos, seres e historias coexisten. Un lugar que nunca deja de transformarse.\n\nY por lo que veo, tú eres {especie}, ¿verdad?',
+    text: 'Te encuentras en Eclúmin, un universo donde distintos mundos, seres e historias coexisten. Un lugar que nunca deja de transformarse.\n\nY por lo que veo, tu especie es {especie}, ¿verdad?',
     choices: [
       { text: '¿Y tú eres la encargada de todo esto?', next: 'sovereign' },
       { text: 'Me gustaría conocer esos mundos.', next: 'worlds' }
