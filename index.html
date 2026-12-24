@@ -16,7 +16,7 @@
   --purple: #a58bff;
   --gold: #e9cf91;
   --dark: #090b19;
-  --panel: rgba(19, 20, 43, .94);
+  --panel: rgba(19, 20, 43, .97);
   --light: #eeeaff;
   --muted: #c6c0df;
 }
@@ -368,29 +368,6 @@ h1, h2, h3 {
   }
 }
 
-.character-name {
-  font-size: clamp(30px, 6vw, 48px);
-  letter-spacing: 5px;
-  color: #f0eaff;
-  text-shadow: 0 0 25px #b29cff88;
-}
-
-.character-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  color: var(--gold);
-  margin-top: 10px;
-}
-
-.character-quote {
-  margin: 22px auto;
-  max-width: 520px;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: #c9c2df;
-  font-size: 17px;
-}
-
 /* HISTORIA */
 
 .story-screen {
@@ -405,7 +382,7 @@ h1, h2, h3 {
   margin: auto;
 }
 
-/* MARCO COMPLETO DE LA HISTORIA */
+/* MARCO DE LA HISTORIA */
 
 .story-frame {
   width: 100%;
@@ -416,28 +393,29 @@ h1, h2, h3 {
   box-shadow: 0 15px 55px #0005;
 }
 
-/* ESCENARIO SUPERIOR */
+/* ESCENARIO DEL PALACIO */
 
 .scene {
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: clamp(390px, 62vh, 650px);
+  aspect-ratio: 2.5 / 1;
+  min-height: 420px;
   overflow: hidden;
-  background: linear-gradient(to bottom, #171d43, #273456 65%, #11172d);
+  background: #11172d;
 }
 
-/* IMAGEN DEL PALACIO */
+/* PALACIO COMPLETO */
 
 .castle-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   z-index: -2;
-  filter: brightness(.88) saturate(1.08);
+  filter: brightness(.92) saturate(1.08);
 }
 
 .castle-fallback {
@@ -469,7 +447,7 @@ h1, h2, h3 {
   );
 }
 
-/* ELEMENTOS DECORATIVOS */
+/* DECORACIÓN */
 
 .trees {
   position: absolute;
@@ -484,7 +462,7 @@ h1, h2, h3 {
   pointer-events: none;
 }
 
-/* SUELO VISUAL DE LA ENTRADA */
+/* SUELO DE LA ENTRADA */
 
 .scene-ground {
   position: absolute;
@@ -502,20 +480,22 @@ h1, h2, h3 {
   );
 }
 
-/* ECLÚMINA */
+/* ECLÚMINA CENTRADA */
 
 .story-character {
   position: absolute;
   z-index: 3;
-  right: 10%;
+  left: 50%;
+  right: auto;
   bottom: 0;
-  height: 94%;
+  height: 76%;
   width: auto;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   pointer-events: none;
   margin: 0;
+  transform: translateX(-50%);
 }
 
 /* AURA EN EL SUELO */
@@ -563,7 +543,7 @@ h1, h2, h3 {
   display: block;
   height: 100%;
   width: auto;
-  max-width: min(48vw, 440px);
+  max-width: 38vw;
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 0 22px #b4a1ff66);
@@ -626,7 +606,7 @@ h1, h2, h3 {
   50% { transform: scale(1.015); }
 }
 
-/* PANEL DE DIÁLOGO: FUERA DEL ESCENARIO */
+/* DIÁLOGO DEBAJO DEL ESCENARIO */
 
 .dialogue-area {
   position: relative;
@@ -729,12 +709,12 @@ h1, h2, h3 {
   }
 
   .scene {
-    height: clamp(350px, 54vh, 500px);
+    aspect-ratio: 4 / 3;
+    min-height: 360px;
   }
 
   .story-character {
-    right: 4%;
-    height: 92%;
+    height: 72%;
   }
 
   .story-character-image {
@@ -743,10 +723,6 @@ h1, h2, h3 {
 
   .dialogue-area {
     padding: 20px;
-  }
-
-  .dialogue-box {
-    padding: 0;
   }
 
   .character-frame {
@@ -772,16 +748,16 @@ h1, h2, h3 {
   }
 
   .scene {
-    height: 390px;
+    aspect-ratio: 4 / 3;
+    min-height: 330px;
   }
 
   .story-character {
-    right: 2%;
-    height: 88%;
+    height: 70%;
   }
 
   .story-character-image {
-    max-width: 60vw;
+    max-width: 62vw;
   }
 
   .dialogue-area {
@@ -809,6 +785,7 @@ h1, h2, h3 {
 
 <section id="menu" class="screen menu-scene active">
   <div class="content">
+
     <div class="menu-emblem">✧</div>
 
     <p class="eyebrow">UN UNIVERSO, INFINITOS DESTINOS</p>
@@ -833,6 +810,7 @@ h1, h2, h3 {
     <button class="btn secondary" onclick="showScreen('credits')">
       Créditos
     </button>
+
   </div>
 </section>
 
@@ -964,11 +942,9 @@ h1, h2, h3 {
 
     <p class="eyebrow">✧ UNA NAVIDAD EN ECLÚMIN ✧</p>
 
-    <!-- MARCO DE LA ESCENA Y EL DIÁLOGO -->
-
     <div class="story-frame">
 
-      <!-- ESCENARIO: SOLAMENTE EL PALACIO Y ECLÚMINA -->
+      <!-- ESCENARIO SUPERIOR -->
 
       <div class="scene">
 
@@ -990,6 +966,8 @@ h1, h2, h3 {
 
         <div class="scene-ground"></div>
 
+        <!-- ECLÚMINA CENTRADA -->
+
         <div class="story-character expression-neutral" id="storyCharacter">
 
           <img
@@ -1010,7 +988,7 @@ h1, h2, h3 {
 
       </div>
 
-      <!-- DIÁLOGO: FUERA DEL ESCENARIO -->
+      <!-- PANEL DE DIÁLOGO INDEPENDIENTE -->
 
       <div class="dialogue-area">
 
@@ -1146,7 +1124,7 @@ for (let i = 0; i < 65; i++) {
   snow.appendChild(flake);
 }
 
-/* AVISOS DE IMÁGENES */
+/* ERRORES DE IMÁGENES */
 
 function showImageError(image, errorId, fileName) {
   image.style.display = 'none';
