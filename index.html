@@ -968,7 +968,7 @@ h1, h2, h3 {
             id="storyCharacterImage"
             src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
             alt="Eclúmina conversando con el visitante"
-            onerror="showImageError(this, 'storyImageError', 'eclumina-historia.png')"
+            onerror="showStoryImageError(this)"
           >
 
           <div
@@ -1135,6 +1135,21 @@ function showImageError(image, errorId, fileName) {
     '". Comprueba que el archivo exista en el repositorio y que su nombre y extensión sean correctos.';
 }
 
+/* ERROR DE IMAGEN DE ECLÚMINA */
+
+function showStoryImageError(image) {
+  image.style.display = 'none';
+
+  const error = document.getElementById('storyImageError');
+
+  if (!error) return;
+
+  error.hidden = false;
+
+  error.textContent =
+    'No se pudo cargar la imagen de Eclúmina. Comprueba que eclumina-historia.png y eclumina-sorpresa.png estén en el repositorio.';
+}
+
 /* CAMBIO DE PANTALLAS */
 
 function showScreen(id) {
@@ -1158,7 +1173,7 @@ function showScreen(id) {
 
 let visitor = {
   name: 'Viajero',
-  species: 'Humana'
+  species: 'visitante'
 };
 
 /* GUARDAR DATOS */
@@ -1170,11 +1185,15 @@ function saveCharacter() {
   const name = nameInput.value.trim();
   const species = speciesInput.value;
 
-  // Evitar nombres vacíos o formados únicamente por números.
   if (!name || !/\p{L}/u.test(name)) {
+    alert('Escribe un nombre válido antes de continuar.');
     nameInput.focus();
-    nameInput.value = '';
-    nameInput.placeholder = 'Escribe un nombre válido';
+    return;
+  }
+
+  if (!species) {
+    alert('Selecciona una especie antes de continuar.');
+    speciesInput.focus();
     return;
   }
 
@@ -1194,6 +1213,14 @@ function personalizeText(text) {
     .replaceAll('{especie}', visitor.species);
 }
 
+/* IMÁGENES DE ECLÚMINA */
+
+const STORY_CHARACTER_IMAGES = {
+  default: 'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png',
+
+  surprised: 'https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-sorpresa.png'
+};
+
 /* EXPRESIONES */
 
 const expressions = {
@@ -1209,7 +1236,8 @@ const expressions = {
 
   surprised: {
     className: 'expression-surprised',
-    caption: 'Eclúmina parece sorprendida.'
+    caption: 'Eclúmina abre los ojos con sorpresa al descubrir tu llegada.',
+    image: STORY_CHARACTER_IMAGES.surprised
   },
 
   serious: {
@@ -1232,6 +1260,7 @@ const expressions = {
 
 function setExpression(expressionName) {
   const character = document.getElementById('storyCharacter');
+  const characterImage = document.getElementById('storyCharacterImage');
 
   const expression =
     expressions[expressionName] || expressions.neutral;
@@ -1246,6 +1275,24 @@ function setExpression(expressionName) {
   );
 
   character.classList.add(expression.className);
+
+  // Cambiar la ilustración de acuerdo con la expresión.
+  const newImage =
+    expression.image || STORY_CHARACTER_IMAGES.default;
+
+  if (characterImage.getAttribute('src') !== newImage) {
+    characterImage.style.display = 'block';
+
+    const error = document.getElementById('storyImageError');
+    error.hidden = true;
+
+    characterImage.src = newImage;
+  }
+
+  characterImage.alt =
+    expressionName === 'surprised'
+      ? 'Eclúmina sorprendida por la llegada de un visitante.'
+      : 'Eclúmina conversando con el visitante.';
 
   document.getElementById('expressionCaption').textContent =
     expression.caption;
@@ -1288,7 +1335,7 @@ const scenes = {
     label: 'El reino de Eclúmin',
     expression: 'neutral',
     speaker: 'Eclúmina',
-    text: 'Te encuentras en Eclúmin, un universo donde distintos mundos, seres e historias coexisten. Un lugar que nunca deja de transformarse.\n\nY por lo que veo, tu especie es {especie}, ¿verdad?',
+    text: 'Te encuentras en Eclúmin, un universo donde distintos mundos, seres e historias coexisten. Un lugar que nunca deja de transformarse.\n\nY por lo que veo, tú eres {especie}, ¿verdad?',
     choices: [
       { text: '¿Y tú eres la encargada de todo esto?', next: 'sovereign' },
       { text: 'Me gustaría conocer esos mundos.', next: 'worlds' }
