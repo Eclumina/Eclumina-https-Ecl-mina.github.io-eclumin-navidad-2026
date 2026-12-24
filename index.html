@@ -16,7 +16,7 @@
   --purple: #a58bff;
   --gold: #e9cf91;
   --dark: #090b19;
-  --panel: rgba(19, 20, 43, .90);
+  --panel: rgba(19, 20, 43, .94);
   --light: #eeeaff;
   --muted: #c6c0df;
 }
@@ -397,33 +397,37 @@ h1, h2, h3 {
   background:
     linear-gradient(to bottom, rgba(7,9,26,.15), rgba(7,9,26,.9)),
     radial-gradient(ellipse at 50% 10%, #50507e, #202447 48%, #080916);
+  align-items: flex-start;
 }
 
 .story-content {
-  width: min(100%, 950px);
+  width: min(100%, 1100px);
+  margin: auto;
 }
 
-/* ESCENARIO */
+/* MARCO COMPLETO DE LA HISTORIA */
 
-.scene {
-  min-height: 78vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  position: relative;
-  isolation: isolate;
+.story-frame {
+  width: 100%;
+  overflow: hidden;
   border: 1px solid #c5b1ed66;
   border-radius: 18px;
-  overflow: hidden;
-  padding: 25px;
-  background:
-    radial-gradient(circle at 80% 15%, #e9e5ff 0 2px, transparent 3px),
-    radial-gradient(circle at 20% 30%, #ffffff 0 1px, transparent 2px),
-    radial-gradient(ellipse at 50% 0%, #7375a8, transparent 45%),
-    linear-gradient(to bottom, #171d43, #273456 55%, #11172d);
+  background: rgba(9, 11, 31, .96);
+  box-shadow: 0 15px 55px #0005;
 }
 
-/* PALACIO: SIEMPRE AL FONDO */
+/* ESCENARIO SUPERIOR */
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(390px, 62vh, 650px);
+  overflow: hidden;
+  background: linear-gradient(to bottom, #171d43, #273456 65%, #11172d);
+}
+
+/* IMAGEN DEL PALACIO */
 
 .castle-image {
   position: absolute;
@@ -433,7 +437,7 @@ h1, h2, h3 {
   object-fit: cover;
   object-position: center center;
   z-index: -2;
-  filter: brightness(.82) saturate(1.08);
+  filter: brightness(.88) saturate(1.08);
 }
 
 .castle-fallback {
@@ -458,18 +462,18 @@ h1, h2, h3 {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(8, 10, 28, .08) 0%,
-    rgba(8, 10, 28, .04) 38%,
-    rgba(8, 10, 28, .28) 68%,
-    rgba(8, 10, 28, .68) 100%
+    rgba(8, 10, 28, .04) 0%,
+    rgba(8, 10, 28, .02) 55%,
+    rgba(8, 10, 28, .18) 78%,
+    rgba(8, 10, 28, .35) 100%
   );
 }
 
-/* ÁRBOLES DECORATIVOS */
+/* ELEMENTOS DECORATIVOS */
 
 .trees {
   position: absolute;
-  bottom: 30%;
+  bottom: 3%;
   left: 0;
   right: 0;
   font-size: clamp(28px, 5vw, 48px);
@@ -480,28 +484,41 @@ h1, h2, h3 {
   pointer-events: none;
 }
 
-/* ECLÚMINA: POSICIÓN ANCLADA AL ESCENARIO */
+/* SUELO VISUAL DE LA ENTRADA */
+
+.scene-ground {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 12%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(12, 14, 34, .16) 35%,
+    rgba(8, 10, 25, .42)
+  );
+}
+
+/* ECLÚMINA */
 
 .story-character {
   position: absolute;
   z-index: 3;
-
-  /* La distancia se mide desde el borde inferior del escenario */
   right: 10%;
-  bottom: 285px;
-
+  bottom: 0;
+  height: 94%;
   width: auto;
-  height: clamp(300px, 54vh, 460px);
-
   display: flex;
   align-items: flex-end;
   justify-content: center;
-
   pointer-events: none;
   margin: 0;
 }
 
-/* AURA BAJO ECLÚMINA */
+/* AURA EN EL SUELO */
 
 .story-character::before {
   content: "";
@@ -509,21 +526,20 @@ h1, h2, h3 {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 280px;
-  height: 100px;
+  width: 270px;
+  height: 65px;
   max-width: 100%;
   border-radius: 50%;
   background: radial-gradient(
     ellipse,
-    #a58bff50,
+    #a58bff45,
     #a58bff18 45%,
     transparent 75%
   );
-  filter: blur(15px);
-  pointer-events: none;
+  filter: blur(13px);
 }
 
-/* SOMBRA DE CONTACTO PARA QUE NO PAREZCA FLOTAR */
+/* SOMBRA DE CONTACTO */
 
 .story-character::after {
   content: "";
@@ -531,12 +547,12 @@ h1, h2, h3 {
   z-index: 1;
   bottom: 2px;
   left: 50%;
-  width: 38%;
-  height: 12px;
+  width: 35%;
+  height: 10px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: rgba(4, 5, 18, .65);
-  filter: blur(7px);
+  background: rgba(4, 5, 18, .75);
+  filter: blur(6px);
 }
 
 /* IMAGEN DE ECLÚMINA */
@@ -547,14 +563,14 @@ h1, h2, h3 {
   display: block;
   height: 100%;
   width: auto;
-  max-width: min(42vw, 390px);
+  max-width: min(48vw, 440px);
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 0 22px #b4a1ff66);
   transform-origin: center bottom;
 }
 
-/* EXPRESIONES */
+/* EXPRESIONES SIN ELEVAR LOS PIES */
 
 .story-character.expression-neutral .story-character-image {
   animation: characterBreathing 4s ease-in-out infinite;
@@ -579,10 +595,6 @@ h1, h2, h3 {
 .story-character.expression-warm .story-character-image {
   animation: warmMovement 3s ease-in-out infinite;
 }
-
-/* IMPORTANTE:
-   Los movimientos ya no desplazan los pies hacia arriba.
-   Solo hay pequeños cambios de escala y rotación. */
 
 @keyframes characterBreathing {
   0%, 100% { transform: scale(1); }
@@ -614,39 +626,28 @@ h1, h2, h3 {
   50% { transform: scale(1.015); }
 }
 
-/* TEXTO Y DIÁLOGOS */
+/* PANEL DE DIÁLOGO: FUERA DEL ESCENARIO */
 
-.expression-caption {
+.dialogue-area {
   position: relative;
-  z-index: 4;
-  text-align: center;
-  color: #c9c2df;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 12px;
-  margin: 5px 0 12px;
-  opacity: .9;
+  z-index: 5;
+  width: 100%;
+  padding: 25px 30px 28px;
+  text-align: left;
+  background: rgba(9, 11, 31, .97);
+  border-top: 1px solid #c6b2e477;
 }
 
 .scene-label {
-  position: relative;
-  z-index: 4;
   font-family: 'Cinzel', serif;
   color: var(--gold);
   letter-spacing: 3px;
-  margin-bottom: 15px;
+  font-size: 11px;
+  margin-bottom: 13px;
 }
 
 .dialogue-box {
-  position: relative;
-  z-index: 5;
-  text-align: left;
-  background: rgba(9, 11, 31, .95);
-  border: 1px solid #c6b2e477;
-  border-radius: 15px;
-  padding: 22px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 0 25px #0005;
+  width: 100%;
 }
 
 .speaker {
@@ -665,11 +666,21 @@ h1, h2, h3 {
   min-height: 65px;
 }
 
+.expression-caption {
+  color: #c9c2df;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 12px;
+  margin: 12px 0 0;
+  opacity: .8;
+}
+
 .choices {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
   margin-top: 12px;
+  gap: 5px;
 }
 
 .choices .btn {
@@ -709,13 +720,33 @@ h1, h2, h3 {
 /* RESPONSIVE */
 
 @media (max-width: 750px) {
+  .screen {
+    padding: 25px 12px;
+  }
+
+  .story-content {
+    width: 100%;
+  }
+
   .scene {
-    min-height: 82vh;
-    padding: 13px;
+    height: clamp(350px, 54vh, 500px);
+  }
+
+  .story-character {
+    right: 4%;
+    height: 92%;
+  }
+
+  .story-character-image {
+    max-width: 55vw;
+  }
+
+  .dialogue-area {
+    padding: 20px;
   }
 
   .dialogue-box {
-    padding: 16px;
+    padding: 0;
   }
 
   .character-frame {
@@ -724,22 +755,6 @@ h1, h2, h3 {
 
   .panel {
     padding: 20px;
-  }
-
-  .story-character {
-    right: 3%;
-    bottom: 275px;
-    height: 34vh;
-    min-height: 230px;
-    max-height: 330px;
-  }
-
-  .story-character-image {
-    max-width: 48vw;
-  }
-
-  .expression-caption {
-    margin-top: 8px;
   }
 }
 
@@ -756,13 +771,30 @@ h1, h2, h3 {
     letter-spacing: 2px;
   }
 
+  .scene {
+    height: 390px;
+  }
+
   .story-character {
-    bottom: 285px;
-    min-height: 205px;
+    right: 2%;
+    height: 88%;
+  }
+
+  .story-character-image {
+    max-width: 60vw;
+  }
+
+  .dialogue-area {
+    padding: 17px;
   }
 
   .dialogue {
     font-size: 13px;
+  }
+
+  .choices .btn {
+    width: 100%;
+    margin: 4px 0;
   }
 }
 </style>
@@ -932,61 +964,78 @@ h1, h2, h3 {
 
     <p class="eyebrow">✧ UNA NAVIDAD EN ECLÚMIN ✧</p>
 
-    <div class="scene">
+    <!-- MARCO DE LA ESCENA Y EL DIÁLOGO -->
 
-      <img
-        class="castle-image"
-        src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/palacio-imperial.png"
-        alt="Palacio Imperial de Eclúmin"
-        onerror="showImageError(this, 'castleFallback', 'palacio-imperial.png')"
-      >
+    <div class="story-frame">
 
-      <div class="castle-fallback" id="castleFallback" hidden></div>
+      <!-- ESCENARIO: SOLAMENTE EL PALACIO Y ECLÚMINA -->
 
-      <div class="trees">
-        <span>🌲</span>
-        <span>🎄</span>
-        <span>🌲</span>
-        <span>🌲</span>
-      </div>
-
-      <div class="story-character expression-neutral" id="storyCharacter">
+      <div class="scene">
 
         <img
-          class="story-character-image"
-          id="storyCharacterImage"
-          src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
-          alt="Eclúmina conversando con el visitante"
-          onerror="showImageError(this, 'storyImageError', 'eclumina-historia.png')"
+          class="castle-image"
+          src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/palacio-imperial.png"
+          alt="Palacio Imperial de Eclúmin"
+          onerror="showImageError(this, 'castleFallback', 'palacio-imperial.png')"
         >
 
-        <div
-          class="image-error"
-          id="storyImageError"
-          hidden
-        ></div>
+        <div class="castle-fallback" id="castleFallback" hidden></div>
+
+        <div class="trees">
+          <span>🌲</span>
+          <span>🎄</span>
+          <span>🌲</span>
+          <span>🌲</span>
+        </div>
+
+        <div class="scene-ground"></div>
+
+        <div class="story-character expression-neutral" id="storyCharacter">
+
+          <img
+            class="story-character-image"
+            id="storyCharacterImage"
+            src="https://raw.githubusercontent.com/Eclumina/Eclumina-https-Ecl-mina.github.io-eclumin-navidad-2026/main/eclumina-historia.png"
+            alt="Eclúmina conversando con el visitante"
+            onerror="showImageError(this, 'storyImageError', 'eclumina-historia.png')"
+          >
+
+          <div
+            class="image-error"
+            id="storyImageError"
+            hidden
+          ></div>
+
+        </div>
 
       </div>
 
-      <p class="expression-caption" id="expressionCaption">
-        Eclúmina te observa con curiosidad.
-      </p>
+      <!-- DIÁLOGO: FUERA DEL ESCENARIO -->
 
-      <p class="scene-label" id="sceneLabel">
-        El reino de Eclúmin
-      </p>
+      <div class="dialogue-area">
 
-      <div class="dialogue-box">
+        <p class="scene-label" id="sceneLabel">
+          El reino de Eclúmin
+        </p>
 
-        <p class="speaker" id="speaker">Eclúmina</p>
+        <div class="dialogue-box">
 
-        <p class="dialogue" id="dialogue"></p>
+          <p class="speaker" id="speaker">Eclúmina</p>
 
-        <div class="choices" id="choices"></div>
+          <p class="dialogue" id="dialogue"></p>
+
+          <div class="choices" id="choices"></div>
+
+          <p class="expression-caption" id="expressionCaption">
+            Eclúmina te observa con curiosidad.
+          </p>
+
+        </div>
 
       </div>
 
     </div>
+
   </div>
 </section>
 
